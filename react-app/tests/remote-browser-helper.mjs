@@ -11,6 +11,7 @@ export async function recordTestUser(page) {
 }
 export async function interceptWhatsApp(page) {
   await page.evaluate(() => {
+    window.orderUrl = null
     window.open = () => ({ opener: null, close() {}, location: { replace(url) { window.orderUrl = url } } })
   })
 }

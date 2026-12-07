@@ -3,11 +3,19 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import vm from 'node:vm'
 import { PRODUCTS, CATEGORIES, BOBAS } from '../src/data/menu.js'
-import { normalize } from '../src/utils/format.js'
+import { normalize, orderNumber } from '../src/utils/format.js'
 import { addItem, buildMessage, cartTotal, changeQuantity, initialSelection, itemKey, persistCart, readCart, unitPrice, validItem, whatsappUrl } from '../src/utils/cart.js'
 
 const frozzi = { ...initialSelection(PRODUCTS[0]), size: 'G', extra: 'Mora', quantity: 2 }
 const cake = initialSelection(PRODUCTS.find(product => product.id === 'p45'))
+
+test('número de pedido visible y conservado en WhatsApp sin truncar cifras', () => {
+  assert.equal(orderNumber(42), 'LIL-000042')
+  assert.equal(orderNumber(1000000), 'LIL-1000000')
+  const message = new URL(whatsappUrl([frozzi], '', '', undefined, 42)).searchParams.get('text')
+  assert.ok(message.includes('Pedido N.º LIL-000042'))
+  assert.ok(message.includes('Bs 40.00'))
+})
 
 test('catálogo, categorías y precios coinciden con la fuente Legacy', () => {
   const source = readFileSync(new URL('../../.docs/Legacy/script.js', import.meta.url), 'utf8')

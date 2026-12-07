@@ -1,5 +1,7 @@
 # Lilas · React
 
+Actualización del 7 de diciembre de 2026: apartado de Instagram con enlace a `@lilasbolivia`. Cada solicitud preparada recibe un número único del servidor, por ejemplo `LIL-000042`, visible al preparar el pedido y en WhatsApp. Se guarda como `order_history.order_number`; los reintentos conservan el mismo número. La numeración también se asignó a solicitudes anteriores. No se muestra el historial al cliente.
+
 SPA de la cafetería Lilas con React, JavaScript/JSX, Vite y CSS tradicional. Conserva el catálogo de 18 productos, personalización y pedido por WhatsApp. Supabase guarda el carrito y sus datos opcionales, valida las opciones y calcula los importes. No hay administrador, pagos ni pedidos comerciales confirmados.
 
 ## Ejecutar

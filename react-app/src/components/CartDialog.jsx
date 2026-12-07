@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { itemKey, productFor, whatsappUrl } from '../utils/cart.js'
-import { money } from '../utils/format.js'
+import { money, orderNumber } from '../utils/format.js'
 import { ORDER_CONFIRMATION_NOTICE } from '../config.js'
 import Modal from './Modal.jsx'
 import CartItem from './CartItem.jsx'
@@ -41,10 +41,10 @@ export default function CartDialog({ isOpen, session, items, total, savedName, s
     if (popup) popup.opener = null
     const { data } = await onPrepare(name, notes)
     if (!data || !data.items.length) { popup?.close(); return }
-    const url = whatsappUrl(data.items, data.name, data.notes, item => item.unitPrice)
+    const url = whatsappUrl(data.items, data.name, data.notes, item => item.unitPrice, data.order_number)
     setDraft(null)
     setSaved(false)
-    setSent({ items: data.items, name: data.name, notes: data.notes, session, url })
+    setSent({ items: data.items, name: data.name, notes: data.notes, number: data.order_number, session, url })
     if (popup) popup.location.replace(url)
   }
   return <Modal isOpen={isOpen} onClose={onClose} id="cart-dialog" className="cart-dialog" labelledBy="cart-title">
@@ -72,7 +72,7 @@ export default function CartDialog({ isOpen, session, items, total, savedName, s
       <p id="order-confirmation-notice">{ORDER_CONFIRMATION_NOTICE} El envío, si corresponde, se confirma aparte.</p>
       <p className="order-help">Al continuar, se prepara tu solicitud y se vacía el carrito para el siguiente pedido.</p>
       <button id="checkout" className="primary whatsapp" disabled={!items.length || busy || Boolean(error)} aria-describedby="order-confirmation-notice" onClick={checkout}>Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
-      <p id="checkout-status" role="status" hidden={!showSent}>Tu solicitud está lista para enviar. Confirma el envío del mensaje en WhatsApp y espera la confirmación de la cafetería. Si no se abrió, usa el enlace de abajo.</p>
+      <p id="checkout-status" role="status" hidden={!showSent}><strong id="prepared-order-number">Pedido N.º {orderNumber(sent?.number)}</strong><br/>Tu solicitud está lista para enviar. Confirma el envío del mensaje en WhatsApp y espera la confirmación de la cafetería. Si no se abrió, usa el enlace de abajo.</p>
       <a id="checkout-fallback" hidden={!showSent} href={sent?.url} target="_blank" rel="noopener noreferrer">Abrir mi pedido en WhatsApp ↗</a>
     </div>
   </Modal>
