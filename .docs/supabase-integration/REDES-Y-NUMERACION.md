@@ -2,6 +2,8 @@
 
 Implementado el 7 de diciembre de 2026.
 
+Ajuste posterior: separación inferior de 64 px (40 px en móvil), enlace a WhatsApp en redes y accesos a redes/WhatsApp en la navegación. El carrito muestra destacado el último número preparado, incluso después de cerrar y recargar. Se consulta únicamente el número más reciente mediante las políticas RLS existentes, sin volver a mostrar la lista del historial. Un carrito nuevo indica que su número se asignará al continuar a WhatsApp; no se inventan números antes de guardar. Verificado en navegador a 320, 390 y 1440 px, con dos pedidos ficticios, reapertura y recarga; 9 pruebas unitarias, lint y build aprobados. Usuario de pruebas eliminado tras verificar.
+
 - Apartado “Encuéntranos en redes” antes del pie de página, compartido por las vistas. Enlace a https://www.instagram.com/lilasbolivia/ con apertura en otra pestaña, etiqueta accesible y protección noopener/noreferrer. Diseño revisado a 390 y 1440 px.
 - Nueva migración `20261207000100_order_numbers.sql`: columna `order_number` bigint identity y restricción UNIQUE en `order_history`. PostgreSQL asigna el número; el navegador no lo calcula. Los registros anteriores reciben un número sin eliminar sus datos.
 - Formato visible `LIL-000042`, sin truncar números mayores de seis cifras. Se muestra después del guardado y se incorpora al mensaje de WhatsApp. El UUID interno permanece como identificador de relaciones.

@@ -5,7 +5,7 @@ import { ORDER_CONFIRMATION_NOTICE } from '../config.js'
 import Modal from './Modal.jsx'
 import CartItem from './CartItem.jsx'
 
-export default function CartDialog({ isOpen, session, items, total, savedName, savedNotes, busy, error, onRefresh, onSave, onPrepare, onClose, onChangeQuantity, onRemove, onBrowseMenu }) {
+export default function CartDialog({ isOpen, session, items, total, lastOrderNumber, savedName, savedNotes, busy, error, onRefresh, onSave, onPrepare, onClose, onChangeQuantity, onRemove, onBrowseMenu }) {
   const [draft, setDraft] = useState(null)
   const name = draft?.name ?? savedName
   const notes = draft?.notes ?? savedNotes
@@ -50,6 +50,8 @@ export default function CartDialog({ isOpen, session, items, total, savedName, s
   return <Modal isOpen={isOpen} onClose={onClose} id="cart-dialog" className="cart-dialog" labelledBy="cart-title">
     <div className="cart-header"><div><p className="eyebrow">TUS FAVORITOS, JUNTOS</p><h2 id="cart-title">Mi pedido <span aria-hidden="true">♡</span></h2></div><button ref={closeRef} className="close" id="close-cart" aria-label="Cerrar pedido" onClick={onClose}>×</button></div>
     <div className="cart-body" aria-busy={busy}>
+      {lastOrderNumber && <div className="order-number-card" role="status"><span>Último pedido preparado</span><strong id="cart-order-number">Pedido N.º {orderNumber(lastOrderNumber)}</strong><small>Confirma el envío en WhatsApp y espera la respuesta de la cafetería.</small></div>}
+      {items.length > 0 && <p className="order-number-help">Tu nuevo pedido recibirá su número al continuar a WhatsApp.</p>}
       {busy && <p role="status">Consultando tu pedido…</p>}
       {error && <div role="alert"><p>{error}</p><button className="primary" type="button" disabled={busy} onClick={onRefresh}>Actualizar pedido</button></div>}
       <div id="cart-items">{items.length ? items.map((item, index) => {

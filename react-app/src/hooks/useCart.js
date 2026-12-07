@@ -31,7 +31,7 @@ export default function useCart() {
     setBusy(true)
     try {
       const data = await changeCart(action, payload)
-      setCart(data)
+      setCart(previous => ({ ...data, lastOrderNumber: previous.lastOrderNumber }))
       setError('')
       return { data }
     } catch (cause) {
@@ -62,7 +62,7 @@ export default function useCart() {
         let requestId = localStorage.getItem('lilas-pending-order')
         if (!requestId) { requestId = crypto.randomUUID(); localStorage.setItem('lilas-pending-order', requestId) }
         const data = await prepareOrder(requestId, name, notes)
-        setCart(data.cart)
+        setCart({ ...data.cart, lastOrderNumber: data.order.order_number })
         setError('')
         localStorage.removeItem('lilas-pending-order')
         return { data: data.order }
