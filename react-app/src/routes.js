@@ -2,6 +2,7 @@ export const ROUTES = {
   '/': 'Lilas · Un antojo, mil formas de disfrutar',
   '/menu': 'Nuestro menú · Lilas',
   '/historia': 'Nuestra historia · Lilas',
+  '/redes': 'Redes sociales · Lilas',
   '/como-pedir': 'Cómo pedir · Lilas',
 }
 

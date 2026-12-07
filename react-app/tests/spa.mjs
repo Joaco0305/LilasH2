@@ -84,6 +84,16 @@ try {
     await page.locator('#menu-title').waitFor()
     await page.goForward()
     await page.locator('#story-title').waitFor()
+    assert.equal(await page.locator('#redes').count(), 0)
+    await page.locator('.header a[href="/redes"]').click()
+    await page.locator('#social-title').waitFor()
+    assert.equal(await page.locator('#menu').count(), 0)
+    assert.equal(await page.locator('.header a[href="/redes"]').getAttribute('aria-current'), 'page')
+    await page.goBack()
+    await page.locator('#story-title').waitFor()
+    assert.equal(await page.locator('#redes').count(), 0)
+    await page.goForward()
+    await page.locator('#social-title').waitFor()
     assert.equal(await page.evaluate(() => window.spaToken), 'same-document')
     assert.equal(documents, before, 'Internal navigation must not request another document')
     for (const [path, title] of Object.entries(ROUTES)) {
@@ -111,7 +121,7 @@ try {
     await page.locator('.header .brand').click()
     assert.equal(new URL(page.url()).hash, '')
     await page.setViewportSize({ width: 390, height: 844 })
-    for (const route of ['menu', 'historia', 'como-pedir']) {
+    for (const route of ['menu', 'historia', 'como-pedir', 'redes']) {
       await page.locator(`.header a[href="/${route}"]`).click()
       await page.locator(`#${route}`).waitFor()
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))

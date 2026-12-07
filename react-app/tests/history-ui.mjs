@@ -10,13 +10,15 @@ try {
  const errors=[];page.on('pageerror',e=>errors.push(e.message))
  await page.goto(base+'/menu')
  assert.equal(await page.locator('nav a[href*="wa.me"]').count(),0)
+ assert.equal(await page.locator('#redes').count(),0)
+ await page.getByRole('link',{name:'Redes sociales',exact:true}).click()
  const instagram=page.getByRole('link',{name:'Instagram de Lilas: @lilasbolivia (abre en otra pestaña)'})
  assert.equal(await instagram.getAttribute('href'),'https://www.instagram.com/lilasbolivia/')
  assert.equal(await instagram.getAttribute('target'),'_blank')
  assert.ok((await instagram.getAttribute('rel')).includes('noopener'))
  assert.equal(await page.getByRole('link',{name:'WhatsApp de Lilas (abre en otra pestaña)',exact:true}).getAttribute('href'),'https://wa.me/59175918018')
  await page.getByRole('link',{name:'Redes sociales',exact:true}).click()
- assert.equal(new URL(page.url()).hash,'#redes')
+ assert.equal(new URL(page.url()).pathname,'/redes')
  for(const width of [320,390,1440]){
   await page.setViewportSize({width,height:900})
   await page.locator('.social-section').scrollIntoViewIfNeeded()
@@ -26,6 +28,7 @@ try {
   await page.locator('.social-section').screenshot({path:`../.docs/evidencias/redes-${width}.png`})
  }
  await page.setViewportSize({width:390,height:844})
+ await page.locator('.header a[href="/menu"]').click()
  for(let i=0;i<2;i++){
   await page.locator('[data-product="p1"]').click()
   await page.locator('#add-to-cart').click()
