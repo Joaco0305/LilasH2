@@ -1,11 +1,11 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import { itemKey, productFor, whatsappUrl } from '../utils/cart.js'
-import { money, orderNumber } from '../utils/format.js'
+import { money } from '../utils/format.js'
 import { ORDER_CONFIRMATION_NOTICE } from '../config.js'
 import Modal from './Modal.jsx'
 import CartItem from './CartItem.jsx'
 
-export default function CartDialog({ isOpen, session, items, total, lastOrderNumber, savedName, savedNotes, busy, error, onRefresh, onSave, onPrepare, onClose, onChangeQuantity, onRemove, onBrowseMenu }) {
+export default function CartDialog({ isOpen, session, items, total, savedName, savedNotes, busy, error, onRefresh, onSave, onPrepare, onClose, onChangeQuantity, onRemove, onBrowseMenu }) {
   const [draft, setDraft] = useState(null)
   const name = draft?.name ?? savedName
   const notes = draft?.notes ?? savedNotes
@@ -44,14 +44,12 @@ export default function CartDialog({ isOpen, session, items, total, lastOrderNum
     const url = whatsappUrl(data.items, data.name, data.notes, item => item.unitPrice, data.order_number)
     setDraft(null)
     setSaved(false)
-    setSent({ items: data.items, name: data.name, notes: data.notes, number: data.order_number, session, url })
+    setSent({ items: data.items, name: data.name, notes: data.notes, session, url })
     if (popup) popup.location.replace(url)
   }
   return <Modal isOpen={isOpen} onClose={onClose} id="cart-dialog" className="cart-dialog" labelledBy="cart-title">
     <div className="cart-header"><div><p className="eyebrow">TUS FAVORITOS, JUNTOS</p><h2 id="cart-title">Mi pedido <span aria-hidden="true">♡</span></h2></div><button ref={closeRef} className="close" id="close-cart" aria-label="Cerrar pedido" onClick={onClose}>×</button></div>
     <div className="cart-body" aria-busy={busy}>
-      {lastOrderNumber && <div className="order-number-card" role="status"><span>Último pedido preparado</span><strong id="cart-order-number">Pedido N.º {orderNumber(lastOrderNumber)}</strong><small>Confirma el envío en WhatsApp y espera la respuesta de la cafetería.</small></div>}
-      {items.length > 0 && <p className="order-number-help">Tu nuevo pedido recibirá su número al continuar a WhatsApp.</p>}
       {busy && <p role="status">Consultando tu pedido…</p>}
       {error && <div role="alert"><p>{error}</p><button className="primary" type="button" disabled={busy} onClick={onRefresh}>Actualizar pedido</button></div>}
       <div id="cart-items">{items.length ? items.map((item, index) => {
@@ -74,7 +72,7 @@ export default function CartDialog({ isOpen, session, items, total, lastOrderNum
       <p id="order-confirmation-notice">{ORDER_CONFIRMATION_NOTICE} El envío, si corresponde, se confirma aparte.</p>
       <p className="order-help">Al continuar, se prepara tu solicitud y se vacía el carrito para el siguiente pedido.</p>
       <button id="checkout" className="primary whatsapp" disabled={!items.length || busy || Boolean(error)} aria-describedby="order-confirmation-notice" onClick={checkout}>Enviar pedido por WhatsApp <span aria-hidden="true">↗</span></button>
-      <p id="checkout-status" role="status" hidden={!showSent}><strong id="prepared-order-number">Pedido N.º {orderNumber(sent?.number)}</strong><br/>Tu solicitud está lista para enviar. Confirma el envío del mensaje en WhatsApp y espera la confirmación de la cafetería. Si no se abrió, usa el enlace de abajo.</p>
+      <p id="checkout-status" role="status" hidden={!showSent}>Tu solicitud está lista para enviar. Confirma el envío del mensaje en WhatsApp y espera la confirmación de la cafetería. Si no se abrió, usa el enlace de abajo.</p>
       <a id="checkout-fallback" hidden={!showSent} href={sent?.url} target="_blank" rel="noopener noreferrer">Abrir mi pedido en WhatsApp ↗</a>
     </div>
   </Modal>

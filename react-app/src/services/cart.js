@@ -27,14 +27,12 @@ export async function loadCart() {
   await ensureSession()
   const { data, error } = await supabase.rpc('get_cart')
   if (error) throw error
-  const latest = await supabase.from('order_history').select('order_number').order('created_at', { ascending: false }).limit(1)
-  if (latest.error) throw latest.error
   const pending = localStorage.getItem('lilas-pending-order')
   if (pending) {
     const result = await supabase.from('order_history').select('id').eq('request_id', pending).limit(1)
     if (!result.error && result.data.length) localStorage.removeItem('lilas-pending-order')
   }
-  return { ...data, lastOrderNumber: latest.data[0]?.order_number ?? null }
+  return data
 }
 
 export async function changeCart(action, payload) {

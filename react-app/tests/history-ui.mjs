@@ -9,6 +9,7 @@ try {
  const page=await browser.newPage({viewport:{width:390,height:844}})
  const errors=[];page.on('pageerror',e=>errors.push(e.message))
  await page.goto(base+'/menu')
+ assert.equal(await page.locator('nav a[href*="wa.me"]').count(),0)
  const instagram=page.getByRole('link',{name:'Instagram de Lilas: @lilasbolivia (abre en otra pestaña)'})
  assert.equal(await instagram.getAttribute('href'),'https://www.instagram.com/lilasbolivia/')
  assert.equal(await instagram.getAttribute('target'),'_blank')
@@ -25,7 +26,6 @@ try {
   await page.locator('.social-section').screenshot({path:`../.docs/evidencias/redes-${width}.png`})
  }
  await page.setViewportSize({width:390,height:844})
- let latestLabel
  for(let i=0;i<2;i++){
   await page.locator('[data-product="p1"]').click()
   await page.locator('#add-to-cart').click()
@@ -37,18 +37,14 @@ try {
   await page.locator('#checkout').click()
   await page.waitForFunction(()=>window.orderUrl?.startsWith('https://wa.me/'))
   await page.locator('#checkout-status').waitFor({state:'visible'})
-  const label=await page.locator('#prepared-order-number').innerText()
-  latestLabel=label
-  assert.equal(await page.locator('#cart-order-number').innerText(),label)
-  assert.match(label,/Pedido N.º LIL-\d{6,}/)
-  assert.ok(new URL(await page.evaluate(()=>window.orderUrl)).searchParams.get('text').includes(label))
-  if(i===0)await page.screenshot({path:'../.docs/evidencias/pedido-numerado-390.png'})
+  assert.equal(await page.locator('#cart-order-number,#prepared-order-number,.order-number-help').count(),0)
+  assert.match(new URL(await page.evaluate(()=>window.orderUrl)).searchParams.get('text'),/Pedido N.º LIL-\d{6,}/)
   await page.getByText('Tu próximo antojo te espera',{exact:true}).waitFor()
   assert.equal(await page.locator('#history-title').count(),0)
   assert.equal(await page.locator('.cart-item').count(),0)
   await page.locator('#close-cart').click()
   await page.locator('#open-cart').click()
-  assert.equal(await page.locator('#cart-order-number').innerText(),label)
+  assert.equal(await page.locator('#cart-order-number').count(),0)
   await page.locator('#close-cart').click()
  }
  await page.reload()
@@ -61,7 +57,7 @@ try {
   if(error)throw new Error('History verification failed')
   return data.length
  })
- assert.equal(await page.locator('#cart-order-number').innerText(),latestLabel)
+ assert.equal(await page.locator('#cart-order-number').count(),0)
  assert.equal(count,2,'Requests remain stored although history is not rendered')
  await page.screenshot({path:'../.docs/evidencias/carrito-sin-historial-390.png'})
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))

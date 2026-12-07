@@ -2,6 +2,8 @@
 
 Implementado el 7 de diciembre de 2026.
 
+Estado final tras la corrección solicitada: el navbar añade únicamente «Redes sociales», sin enlace independiente a WhatsApp. Instagram y WhatsApp permanecen dentro del apartado de redes con su separación inferior. El carrito ya no muestra el número ni consulta el último pedido para mostrarlo; se conserva la numeración en Supabase y en el mensaje de WhatsApp. Las descripciones posteriores de números visibles en el carrito documentan versiones anteriores. Verificado: lint, 9 pruebas unitarias, build y prueba de navegador con dos pedidos, reapertura y recarga sin número visible. Datos ficticios eliminados.
+
 Ajuste posterior: separación inferior de 64 px (40 px en móvil), enlace a WhatsApp en redes y accesos a redes/WhatsApp en la navegación. El carrito muestra destacado el último número preparado, incluso después de cerrar y recargar. Se consulta únicamente el número más reciente mediante las políticas RLS existentes, sin volver a mostrar la lista del historial. Un carrito nuevo indica que su número se asignará al continuar a WhatsApp; no se inventan números antes de guardar. Verificado en navegador a 320, 390 y 1440 px, con dos pedidos ficticios, reapertura y recarga; 9 pruebas unitarias, lint y build aprobados. Usuario de pruebas eliminado tras verificar.
 
 - Apartado “Encuéntranos en redes” antes del pie de página, compartido por las vistas. Enlace a https://www.instagram.com/lilasbolivia/ con apertura en otra pestaña, etiqueta accesible y protección noopener/noreferrer. Diseño revisado a 390 y 1440 px.
